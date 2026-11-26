@@ -18,6 +18,8 @@ A structured, AI-neutral, stage-by-stage prompt library, interactive web directo
 | [prompts/08-extended-practice-engineering.md](./prompts/08-extended-practice-engineering.md) | Extended Practice & Engineering (Biophilic/Net-Zero Concepts, Material Trade-Offs, Overdue RFI Letters, Trench Swell Formulas, Lab Materials Testing, WBS Schedules, Detention Hydrology, Structural Analysis Reports) |
 | [prompts/09-mep-commissioning-bim.md](./prompts/09-mep-commissioning-bim.md) | MEP Engineering, Commissioning & BIM Scripting (HVAC SOO & Forensics, NEC 700 Generators, DHW Recirculation, CxA FPT Scripts, Revit/Dynamo Python, Grasshopper GhPython, ISO 19650 BIM QA) |
 | [prompts/10-sustainability-landscape-ca.md](./prompts/10-sustainability-landscape-ca.md) | Sustainability, Landscape & Construction Admin (Green Certification Matrix, Embodied Carbon & Low-Carbon Concrete Specs, UHI Resilience, Native Planting & Rain Gardens, Submittal Reviews, CPM Delay Analysis, Punch Lists, Geotech Boring Logs) |
+| [prompts/11-arch-drawings-visualizations.md](./prompts/11-arch-drawings-visualizations.md) | Architectural Floor Plans, Sections, Elevations & Cutaways (Space Programming/NTG, 2D/3D Floor Plans, Section-Perspectives, Orthographic Elevations, Exploded/Climate Diagrams, Twilight Cutaways) |
+| [prompts/12-civil-transport-water-pavement.md](./prompts/12-civil-transport-water-pavement.md) | Civil Infrastructure (AASHTO Highway Geometry, NBIS Bridge Inspection, SWPPP/NPDES Erosion Control, Open-Channel Shear Lining, Hazen-Williams Water Distribution, AASHTO Pavement Design) |
 
 ## Professional Liability Guardrails
 
@@ -30,5 +32,5 @@ Every prompt in this repository is tagged with a governance tier:
 ## Using the Interactive App
 
 Open `index.html` directly in your browser (or visit the deployed static site) to:
-- **Prompt Library**: Filter all 78 prompts by **Domain**, **Project Stage**, **Governance Tier**, or **Search Keyword**, fill in `[PLACEHOLDER]` variables live, copy with one click, or export filtered sets as Markdown.
+- **Prompt Library**: Filter all 92 prompts by **Domain**, **Project Stage**, **Governance Tier**, or **Search Keyword**, fill in `[PLACEHOLDER]` variables live, copy with one click, or export filtered sets as Markdown.
 - **Prompt Generator**: Load discipline presets or compose custom AI-neutral prompts with live variable replacement, toggleable PE/RA guardrails, copy, `.md` download, and browser library persistence (`localStorage`).
