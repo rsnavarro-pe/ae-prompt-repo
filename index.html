@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>A&amp;E Master Prompt Repository</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="header-copy">
+        <p class="eyebrow">Architecture &amp; Engineering Practice</p>
+        <h1 class="display-title">Master Prompt Repository</h1>
+        <p class="intro-text">
+          AI-neutral, stage-by-stage prompts for Architecture, Visualization, Civil/GIS, Structural/MEP, CAD Automation, and Pre-Construction/Estimating—built with live variable fill-in and liability guardrails.
+        </p>
+      </div>
+      <div class="header-meta">
+        <div class="stat-group" id="stats-bar"></div>
+        <div class="mode-switch" id="mode-switch" role="tablist" aria-label="Workspace mode">
+          <button type="button" class="tab-btn active" data-mode="library">Prompt Library</button>
+          <button type="button" class="tab-btn" data-mode="generator">Prompt Generator</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <section class="controls-band" id="controls-band" aria-label="Filter prompts">
+    <div class="container">
+      <div class="domain-tabs" id="domain-tabs" role="tablist"></div>
+      <div class="filter-row">
+        <label class="field search-field">
+          <span class="field-label">Search</span>
+          <input type="search" id="search-input" placeholder="Search by title, ID, keyword, or source..." autocomplete="off">
+        </label>
+        <label class="field">
+          <span class="field-label">Project Stage</span>
+          <select id="stage-select"></select>
+        </label>
+        <label class="field">
+          <span class="field-label">Governance Tier</span>
+          <select id="governance-select">
+            <option value="All">All Tiers</option>
+            <option value="Safe to Accelerate">Safe to Accelerate</option>
+            <option value="Verify Professionally">Verify Professionally</option>
+          </select>
+        </label>
+        <div class="filter-actions">
+          <button type="button" class="btn btn-secondary" id="reset-filters-btn">Reset</button>
+          <button type="button" class="btn btn-primary" id="export-md-btn">Export Markdown</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <main class="container workspace-grid" id="library-view">
+    <section class="catalog-column" aria-label="Prompt catalog">
+      <div class="section-bar">
+        <h2 class="h2-heading">Prompt Library</h2>
+        <span class="result-count" id="result-count"></span>
+      </div>
+      <div class="prompt-list" id="prompt-list"></div>
+    </section>
+
+    <aside class="inspector-column" aria-label="Prompt workbench">
+      <div class="inspector-card" id="inspector-panel"></div>
+    </aside>
+  </main>
+
+  <section class="container generator-section is-hidden" id="generator-view" aria-label="Custom prompt generator"></section>
+
+  <section class="container governance-section" aria-label="Professional liability guardrails">
+    <p class="eyebrow">Practice Governance</p>
+    <h2 class="h2-heading">Liability &amp; Verification Matrix</h2>
+    <p class="intro-text">Adapted from Prompt Architects and licensed A&amp;E QA/QC standards. Never delegate stamped engineering or life-safety compliance.</p>
+    <div class="table-wrap">
+      <table class="editorial-table">
+        <thead>
+          <tr>
+            <th>Governance Tier</th>
+            <th>Typical A&amp;E Tasks</th>
+            <th>Permitted AI Role</th>
+            <th>Required Sign-Off</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Safe to Accelerate</strong></td>
+            <td>Brief structuring, narratives, OAC minutes, fee bids, AI visual studies</td>
+            <td>Draft, synthesize, structure, and iterate visual options</td>
+            <td>Project Manager / Design Lead review</td>
+          </tr>
+          <tr class="row-highlight">
+            <td><strong>Verify Professionally</strong></td>
+            <td>Site due diligence, stormwater outlines, CSI specs, BODs, RFIs, QA checklists</td>
+            <td>Organize technical inputs, flag gaps, draft structured templates</td>
+            <td>Licensed Architect (RA) or Professional Engineer (PE)</td>
+          </tr>
+          <tr>
+            <td><strong>Never Delegate</strong></td>
+            <td>Structural load/member calcs, H&amp;H sign-off, IBC/ADA/fire life safety rulings</td>
+            <td><em>None — do not rely on LLMs for calculations or compliance determinations</em></td>
+            <td>Full licensed engineering execution &amp; seal</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="data/prompts-arch.js"></script>
+  <script src="data/prompts-viz.js"></script>
+  <script src="data/prompts-civil.js"></script>
+  <script src="data/prompts-civil-field.js"></script>
+  <script src="data/prompts-struct-mep.js"></script>
+  <script src="data/prompts-cad-automation.js"></script>
+  <script src="data/prompts-precon-est.js"></script>
+  <script src="data/prompts-commercial-ve.js"></script>
+  <script src="data/prompts-extended.js"></script>
+  <script src="state.js"></script>
+  <script src="generator.js"></script>
+  <script src="ui.js"></script>
+</body>
+</html>
