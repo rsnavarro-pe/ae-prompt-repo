@@ -17,7 +17,7 @@ Use this foundation before running any project-specific prompt. Adapted from the
 
 ---
 
-## 2. Reusable Practice Context Block (Paste at Session Start)
+## CTX-01: Reusable Practice Context Block (Session Primer)
 
 > **Governance Tier:** Safe to Accelerate | **Stage:** Setup / All Phases
 

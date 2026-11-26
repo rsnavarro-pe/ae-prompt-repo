@@ -76,8 +76,8 @@
   function renderDomainTabs() {
     const domains = S.getUniqueValues("domain");
     dom.domainTabs.innerHTML = domains.map((d) => {
-      const active = S.state.domain === d ? "active" : "";
-      return `<button type="button" class="tab-btn ${active}" data-domain="${escapeHtml(d)}">${escapeHtml(d)}</button>`;
+      const isActive = S.state.domain === d;
+      return `<button type="button" class="tab-btn ${isActive ? "active" : ""}" role="tab" aria-selected="${isActive}" data-domain="${escapeHtml(d)}">${escapeHtml(d)}</button>`;
     }).join("");
   }
 
@@ -163,6 +163,7 @@
       <div class="inspector-actions">
         <button type="button" class="btn btn-primary" id="copy-prompt-btn">Copy Rendered Prompt</button>
         <button type="button" class="btn btn-secondary" id="clear-vars-btn">Clear Variables</button>
+        ${prompt.id.startsWith("CUST-") ? `<button type="button" class="btn btn-secondary" id="delete-custom-btn">Delete Custom</button>` : ""}
       </div>
     `;
   }
@@ -178,7 +179,10 @@
       const btn = e.target.closest("[data-mode]");
       if (!btn) return;
       const isGen = btn.dataset.mode === "generator";
-      dom.modeSwitch.querySelectorAll("[data-mode]").forEach((b) => b.classList.toggle("active", b === btn));
+      dom.modeSwitch.querySelectorAll("[data-mode]").forEach((b) => {
+        b.classList.toggle("active", b === btn);
+        b.setAttribute("aria-selected", String(b === btn));
+      });
       dom.controlsBand.classList.toggle("is-hidden", isGen);
       dom.libraryView.classList.toggle("is-hidden", isGen);
       dom.generatorView.classList.toggle("is-hidden", !isGen);
@@ -235,6 +239,16 @@
       renderInspector();
     });
 
+    dom.promptList.addEventListener("keydown", (e) => {
+      if (e.key !== "Enter" && e.key !== " ") return;
+      const card = e.target.closest("[data-id]");
+      if (!card) return;
+      e.preventDefault();
+      S.state.selectedId = card.dataset.id;
+      renderPromptList();
+      renderInspector();
+    });
+
     dom.inspectorPanel.addEventListener("input", (e) => {
       const input = e.target.closest("[data-var]");
       const prompt = S.getSelectedPrompt();
@@ -253,6 +267,12 @@
         S.clearPromptVars(prompt.id);
         renderInspector();
         showToast("Variables cleared.");
+      } else if (e.target.id === "delete-custom-btn" && window.AE_GENERATOR) {
+        window.AE_GENERATOR.deleteCustomPrompt(prompt.id);
+        renderStats();
+        renderStageOptions();
+        renderAll();
+        showToast(`Deleted ${prompt.id}.`);
       }
     });
   }

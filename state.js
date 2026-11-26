@@ -1,6 +1,7 @@
 (function () {
   const prompts = Array.isArray(window.AE_PROMPT_DATA) ? window.AE_PROMPT_DATA : [];
   const TOKEN_REGEX = /\[([A-Z][A-Z0-9_]{2,})\]/g;
+  const RESERVED_TOKENS = new Set(["TBD"]);
 
   const state = {
     prompts,
@@ -50,7 +51,7 @@
     let match;
     TOKEN_REGEX.lastIndex = 0;
     while ((match = TOKEN_REGEX.exec(template || "")) !== null) {
-      found.add(match[1]);
+      if (!RESERVED_TOKENS.has(match[1])) found.add(match[1]);
     }
     return Array.from(found);
   }

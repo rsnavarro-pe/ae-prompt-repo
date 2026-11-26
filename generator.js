@@ -58,6 +58,25 @@
     try { localStorage.setItem(STORAGE_KEY, JSON.stringify(list)); } catch (_) {}
   }
 
+  function nextCustomId(list) {
+    const maxNum = list.reduce((max, item) => {
+      const m = String(item && item.id || "").match(/^CUST-(\d+)$/);
+      return m ? Math.max(max, parseInt(m[1], 10)) : max;
+    }, 0);
+    return `CUST-${String(maxNum + 1).padStart(2, "0")}`;
+  }
+
+  function deleteCustomPrompt(promptId) {
+    const updated = loadCustomPrompts().filter((p) => p.id !== promptId);
+    saveCustomPrompts(updated);
+    const list = window.AE_STATE.state.prompts;
+    const idx = list.findIndex((p) => p.id === promptId);
+    if (idx !== -1) list.splice(idx, 1);
+    if (window.AE_STATE.state.selectedId === promptId) {
+      window.AE_STATE.state.selectedId = list.length > 0 ? list[0].id : null;
+    }
+  }
+
   function hydrateCustomPrompts() {
     const existingIds = new Set(window.AE_STATE.state.prompts.map((p) => p.id));
     loadCustomPrompts().forEach((item) => {
@@ -173,6 +192,7 @@
               <button type="button" class="btn btn-secondary" id="gen-save-btn">Save to Library</button>
               <button type="button" class="btn btn-secondary" id="gen-dl-btn">Download .md</button>
               <button type="button" class="btn btn-secondary" id="gen-clear-vars-btn">Clear Variables</button>
+              <button type="button" class="btn btn-secondary" id="gen-reset-btn">Reset Form</button>
             </div>
           </div>
         </div>`;
@@ -210,10 +230,19 @@
         formState.vars = {};
         updatePreview(true);
         showToast("Fill-in variables cleared.");
+      } else if (e.target.id === "gen-reset-btn") {
+        Object.assign(formState, {
+          title: "", domain: "Architecture & Practice", stage: "Pre-Design",
+          governance: "Verify Professionally", role: "Senior Project Engineer (PE)",
+          context: "", task: "", format: "Markdown Table with Verification Column",
+          checks: ["no_fab", "flag_tbd", "pe_verify"], vars: {}
+        });
+        renderForm();
+        showToast("Generator form reset.");
       } else if (e.target.id === "gen-save-btn") {
         const customList = loadCustomPrompts();
         const entry = {
-          id: `CUST-${String(customList.length + 1).padStart(2, "0")}`,
+          id: nextCustomId(customList),
           title: formState.title.trim() || `Custom ${formState.domain} Prompt`,
           domain: formState.domain, stage: formState.stage, governance: formState.governance,
           source: "Custom Generated", summary: (formState.task || "Custom generated A&E prompt.").trim().slice(0, 140),
@@ -242,5 +271,5 @@
     renderForm();
   }
 
-  window.AE_GENERATOR = { initGenerator, buildRawPrompt, substituteVars };
+  window.AE_GENERATOR = { initGenerator, buildRawPrompt, substituteVars, nextCustomId, deleteCustomPrompt };
 })();
